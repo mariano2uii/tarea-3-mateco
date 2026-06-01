@@ -1,0 +1,236 @@
+-EJERCICIO 1 :
+
+def sumatoria_iterativa(N):
+    # El 'acumulador' comenzará en 0 para ir sumando los valores
+    suma_acumulada = 0
+    
+    # El 'contador' i irá desde 1 hasta N
+    for i in range(1, N + 1):
+        suma_acumulada += i  # Agregamos el valor del contador al acumulador
+        
+    return suma_acumulada
+
+# --- Zona de prueba del código ---
+# Definimos un valor para N (por ejemplo, los primeros 5 números: 1+2+3+4+5)
+N = 5
+resultado = sumatoria_iterativa(N)
+
+print(f"La sumatoria de los primeros {N} números naturales es: {resultado}")
+
+-EJERCICIO 2 :
+
+def contar_digitos(numero):
+    # Aseguramos que el número sea positivo para el conteo de dígitos
+    numero = abs(numero)
+    
+    # Caso especial: si el número es 0, tiene 1 dígito
+    if numero == 0:
+        return 1
+        
+    contador_digitos = 0
+    
+    # Mientras el número sea mayor que 0, lo seguimos dividiendo
+    while numero > 0:
+        numero = numero // 10  # División entera: elimina el último dígito
+        contador_digitos += 1  # Incrementamos nuestro contador
+        
+    return contador_digitos
+
+# --- Prueba del Ejercicio 2 ---
+num_ejemplo =   98765987654321
+resultado_2 = contar_digitos(num_ejemplo)
+print(f"El número {num_ejemplo} tiene {resultado_2} dígitos.")
+
+-EJERCICIO 3:
+
+def multiplicar_por_sumas(A, B):
+    acumulador_suma = 0
+    
+    # Usamos B como el límite dinámico en el rango (va de 0 hasta B-1, es decir, B veces)
+    # No modificamos la variable B directamente.
+    for _ in range(B):
+        acumulador_suma += A  # Sumamos A en cada iteración
+        
+    return acumulador_suma
+
+# --- Prueba del Ejercicio 3 ---
+A = 15
+B = 8
+resultado_3 = multiplicar_por_sumas(A, B)
+print(f"La multiplicación de {A} x {B} mediante sumas sucesivas es: {resultado_3}")
+
+-EJERCICIO 4:
+
+def maximo_comun_divisor(a, b):
+    # El bucle continúa mientras el residuo 'b' no sea 0
+    while b != 0:
+        # Dependencia mutua: 'a' toma el valor de 'b', 
+        # y 'b' toma el residuo de 'a % b' simultáneamente.
+        a, b = b, a % b
+        
+    return a
+
+# --- Prueba del Ejercicio 4 ---
+num1 = 48
+num2 = 18
+resultado_mcd = maximo_comun_divisor(num1, num2)
+print(f"El MCD de {num1} y {num2} es: {resultado_mcd}")
+
+-EJERCICIO 5:
+
+def decimal_a_binario(numero):
+    # Caso especial para el número 0
+    if numero == 0:
+        return "0"
+        
+    cadena_binaria = ""
+    
+    while numero > 0:
+        residuo = numero % 2  # Obtenemos el residuo (0 o 1)
+        
+        # Construcción inversa de la cadena:
+        # Colocamos el nuevo residuo AL PRINCIPIO de la cadena existente
+        cadena_binaria = str(residuo) + cadena_binaria
+        
+        numero = numero // 2  # División entera para continuar el ciclo
+        
+    return cadena_binaria
+
+# --- Prueba del Ejercicio 5 ---
+num_decimal =   222
+resultado_binario = decimal_a_binario(num_decimal)
+print(f"El número {num_decimal} en binario es: {resultado_binario}")
+
+-EJERCICIO 6:
+
+def conjetura_collatz(n):
+    pasos = 0
+    
+    # La condición de parada matemática es alcanzar el valor estable de 1
+    while n > 1:
+        if n % 2 == 0:
+            n = n // 2       # Si es par, se reduce a la mitad
+        else:
+            n = 3 * n + 1    # Si es impar, se escala y se vuelve par
+            
+        pasos += 1           # ¡Corregido! Va fuera del 'else' para contar cada mutación
+        
+    return pasos
+
+# --- Prueba del Ejercicio 6 ---
+numero_inicial = 6
+resultado_pasos = conjetura_collatz(numero_inicial)
+
+print(f"Para el número {numero_inicial}, la sucesión converge a 1 en: {resultado_pasos} pasos.")
+# Secuencia: 6 -> 3 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1.
+
+-EJERCICIO 7:
+
+def raiz_newton_raphson(s):
+    # Validación matemática: no se permiten raíces cuadradas de números negativos
+    if s < 0:
+        raise ValueError("Raíz imaginaria")
+    
+    # Caso base
+    if s == 0:
+        return 0.0
+        
+    # Inicialización de variables
+    aproximacion = s / 2.0     # Estimación inicial (x_n)
+    tolerancia = 1e-7          # Límite de error aceptable (épsilon)
+    diferencia = s             # Variable para evaluar el criterio de parada
+    
+    # Bucle controlado por convergencia numérica
+    while diferencia > tolerancia:
+        anterior = aproximacion
+        
+        # Fórmula de optimización matemática: x_{n+1} = 0.5 * (x_n + S / x_n)
+        aproximacion = 0.5 * (anterior + (s / anterior))
+        
+        # Calculamos el valor absoluto del cambio para verificar estabilidad
+        diferencia = abs(aproximacion - anterior)
+        
+    return aproximacion
+
+# --- Prueba del Ejercicio 7 ---
+try:
+    valor = 25
+    resultado = raiz_newton_raphson(valor)
+    print(f"La raíz cuadrada aproximada de {valor} es: {resultado}")
+except ValueError as e:
+    print(f"Error: {e}")
+
+EJERCICIO 8:
+
+def factorizar_primos(n):
+    factores = []
+    divisor = 2  # Primer número primo matemáticamente posible
+    
+    # Bucle externo: reduce el número n hasta que se vuelva 1
+    while n > 1:
+        # Bucle interno: extrae el divisor actual tantas veces como sea divisible
+        while n % divisor == 0:
+            factores.append(divisor)  # Almacenamos el factor primo hallado
+            n = n // divisor          # Reducción matemática estricta de n
+            
+        divisor += 1  # ¡Corregido! Pasamos al siguiente candidato fuera del while interno
+        
+    return factores
+
+# --- Prueba del Ejercicio 8 ---
+numero_test = 56
+resultado = factorizar_primos(numero_test)
+
+print(f"La descomposición en factores primos de {numero_test} es: {resultado}")
+# Resultado esperado: [2, 2, 2, 7] porque 2^3 * 7 = 56
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
